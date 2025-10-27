@@ -1,15 +1,12 @@
-   <footer class="glass-dark text-white border-t border-white/10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+   <footer class="bg-teal-800 text-white border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12">
             <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
                 <div class="col-span-1 md:col-span-2">
                     <div class="flex items-center mb-4">
-                        <div class="w-8 h-8 bg-gradient-to-r from-emerald-600 to-teal-600 rounded-lg flex items-center justify-center">
-                            <span class="text-white font-bold text-sm">HM</span>
-                        </div>
-                        <span class="ml-2 text-xl font-bold">Hooman MF</span>
+                        <span class="ml-2 text-xl font-bold">هومن محمدی</span>
                     </div>
-                    <p class="text-gray-400 mb-4 max-w-md">
-                        Full-stack developer passionate about creating innovative solutions and sharing knowledge through code.
+                    <p class="text-gray-200 mb-4 max-w-md text-justify">
+                        توسعه‌دهنده نرم‌افزار با اشتیاق به خلق راه‌حل‌های نوآورانه و به‌اشتراک‌گذاری دانش از طریق کدنویسی. آینده را خط به خط می‌سازیم. 
                     </p>
                     <div class="flex space-x-4">
                         <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-emerald-400 transition-colors">
@@ -30,29 +27,29 @@
                     </div>
                 </div>
 
-                <div>
-                    <h3 class="text-lg font-semibold mb-4">Quick Links</h3>
+                <div class="hidden md:block">
+                    <h3 class="text-lg font-semibold mb-4">لینک‌ها</h3>
                     <ul class="space-y-2">
-                        <li><a href="{% url 'pages:about' %}" class="text-gray-400 hover:text-emerald-400 transition-colors">About</a></li>
-                        <li><a href="{% url 'pages:skills' %}" class="text-gray-400 hover:text-emerald-400 transition-colors">Skills</a></li>
-                        <li><a href="{% url 'pages:experiences' %}" class="text-gray-400 hover:text-emerald-400 transition-colors">Experience</a></li>
-                        <li><a href="{% url 'blog:post_list' %}" class="text-gray-400 hover:text-emerald-400 transition-colors">Blog</a></li>
+                        <li><a href="{% url 'pages:about' %}" class="text-gray-400 hover:text-emerald-400">درباره من</a></li>
+                        <li><a href="{% url 'pages:skills' %}" class="text-gray-400 hover:text-emerald-400">مهارت‌ها</a></li>
+                        <li><a href="{% url 'pages:experiences' %}" class="text-gray-400 hover:text-emerald-400">سوابق</a></li>
+                        <li><a href="{% url 'blog:post_list' %}" class="text-gray-400 hover:text-emerald-400">بلاگ</a></li>
                     </ul>
                 </div>
 
                 <div>
-                    <h3 class="text-lg font-semibold mb-4">Categories</h3>
+                    <h3 class="text-lg font-semibold mb-4">تگ‌ها</h3>
                     <ul class="space-y-2">
-                        <li><a href="{% url 'blog:post_list' %}?category=react" class="text-gray-400 hover:text-emerald-400 transition-colors">React</a></li>
-                        <li><a href="{% url 'blog:post_list' %}?category=nextjs" class="text-gray-400 hover:text-emerald-400 transition-colors">Next.js</a></li>
-                        <li><a href="{% url 'blog:post_list' %}?category=nodejs" class="text-gray-400 hover:text-emerald-400 transition-colors">Node.js</a></li>
-                        <li><a href="{% url 'blog:post_list' %}?category=css" class="text-gray-400 hover:text-emerald-400 transition-colors">CSS</a></li>
+                        <li><a href="{% url 'blog:post_list' %}?category=react" class="text-gray-400 hover:text-emerald-400">React</a></li>
+                        <li><a href="{% url 'blog:post_list' %}?category=nextjs" class="text-gray-400 hover:text-emerald-400">Next.js</a></li>
+                        <li><a href="{% url 'blog:post_list' %}?category=nodejs" class="text-gray-400 hover:text-emerald-400">Node.js</a></li>
+                        <li><a href="{% url 'blog:post_list' %}?category=css" class="text-gray-400 hover:text-emerald-400">CSS</a></li>
                     </ul>
                 </div>
             </div>
 
-            <div class="border-t border-gray-800 mt-8 pt-8 text-center">
-                <p class="text-gray-400">© {% now "Y" %} Hooman MF. All rights reserved.</p>
-            </div>
+        </div>
+        <div class="bg-teal-900 max-w-screen h-10 flex-center text-center mt-12">
+            <p class="text-gray-400">© {% now "Y" %} ساخته شده با عشق توسط جنگو</p>
         </div>
     </footer>
