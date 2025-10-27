@@ -8,7 +8,7 @@ def index(request):
     return render(request, "home/index.html", {"articles": posts})
 
 def about(request):
-    return render(request, "/about/about.html")
+    return render(request, "about/about.html")
 
 def skills(request):
     return render(request, "skills/skills.html")
