@@ -12,6 +12,17 @@ DEBUG = True
 ALLOWED_HOSTS = []
 
 
+APPS = [ 
+    "blog",
+    "portfolio",
+]
+
+THIRD_PARTY_APPS = [
+    "taggit",
+    "django_ckeditor_5",
+    "compressor",
+]
+
 # Application definition
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -23,10 +34,8 @@ INSTALLED_APPS = [
     "django.contrib.postgres",
     "django.contrib.sites",
     "django.contrib.sitemaps",
-    "blog.apps.BlogConfig",
-    "taggit",
-    "django_ckeditor_5",
-    "compressor",
+    *APPS,
+    *THIRD_PARTY_APPS,
 ]
 
 MIDDLEWARE = [
