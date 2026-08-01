@@ -2,7 +2,7 @@
 {% load static %}
 
 <!DOCTYPE html>
-<html lang="fa" dir="rtl" class="dark">
+<html lang="fa" dir="rtl" data-theme="dark">
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -20,17 +20,12 @@
     </head>
     <body>
         <!-- Navbar component -->
-        {% include "./components/navbar.html" %}
 
         <!-- Page's contents  -->
         <div>{% block app %}{% endblock app %}</div>
 
         <!-- Footer component -->
-        {% comment %} {% include "./components/footer.html" %} {% endcomment %}
-        <!-- Flowbite Js Dependecy -->
-
-
-
+        {% include "./components/footer2.html" %}
         
         <script>
             // Mobile menu toggle
@@ -56,5 +51,6 @@
                 });
             });
         </script>
+
     </body>
 </html>

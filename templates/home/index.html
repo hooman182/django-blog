@@ -4,9 +4,28 @@
 {% block app %}
 
 <!-- Header  -->
-{% comment %} {% include "./hero.html" %} {% endcomment %}
+{% include "./sections/hero.html" %}
+
+<!-- About  -->
+{% include "./sections/about.html" %}
+
+<!-- Projects  -->
+{% include "./sections/projects.html" %}
+
+<!-- Experiences  -->
+{% include "./sections/experiences.html" %}
+
+<!-- Skills  -->
+{% include "./sections/skills.html" %}
+
+<!-- Skills  -->
+{% include "./sections/educations.html" %}
+
+<!-- Contact  -->
+{% include "./sections/contact.html" %}
+
 
 <!-- Latest Articles -->
-{% include "./latest_articles.html" %}
+{% comment %} {% include "./latest_articles.html" %} {% endcomment %}
 
 {% endblock app %}

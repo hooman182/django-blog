@@ -11,8 +11,7 @@ DEBUG = True
 
 ALLOWED_HOSTS = []
 
-
-APPS = [ 
+APPS = [
     "blog",
     "portfolio",
 ]
@@ -140,7 +139,6 @@ STATICFILES_FINDERS = (
 )
 
 # CkEditor 5 Configs
-
 CKEDITOR_5_UPLOAD_PATH = "uploads/"
 CKEDITOR_5_CUSTOM_CSS = "path_to.css"
 CKEDITOR_5_FILE_STORAGE = "path_to_storage.CustomStorage"

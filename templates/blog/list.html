@@ -15,7 +15,7 @@
         <div class="grid grid-cols-1 gap-8 mb-12">
         {% for article in posts %}
             <a href="{{article.get_absolute_url}}" class="group">
-                {% include "./components/article_card.html" with article=article %}
+                {% include "../components/article_card.html" with article=article %}
             </a>
         {% endfor %}
         </div>
@@ -26,10 +26,10 @@
             <p class="fs-bold"> {% total_posts %} نوشته منتشر شده است.</p>
         </div>
         <div class="row mb-3">
-            {% include "./components/search.html" %}
+            {% include "../components/search.html" %}
         </div>
         <div class="row mb-3">
-            {% include "./components/tags.html" %}
+            {% include "../components/tags.html" %}
         </div>
         <div class="row mb-3">
             <div class="card">
@@ -55,6 +55,6 @@
     </div>
 </div>
 
-{% include "./components/pagination.html" with page=posts %}
+{% include "../components/pagination.html" with page=posts %}
 
 {% endblock app %}
