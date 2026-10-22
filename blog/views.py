@@ -1,74 +1,136 @@
+from typing import Any
+
 from django.shortcuts import get_object_or_404, render
+from django.db.models import Count, Q
+from django.views.generic import ListView, DetailView, CreateView
+from taggit.models import Tag
+
 from blog.forms import CommentForm
 from blog.models import Comment, Post
-from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
-from django.views.decorators.http import require_POST
-from taggit.models import Tag
-from django.db.models import Count
+
+# ---------------------------------------------------------------------------------
 
 
-def post_list(request, tag_slug=None):
-    post_list = Post.published.all()
-    tag_list = Tag.objects.all()
-    tag = None
+class PostListView(ListView):
+    model = Post
+    template_name = "blog/list.html"
+    context_object_name = "posts"
+    paginate_by = 6
 
-    if tag_slug:
-        tag = get_object_or_404(Tag, slug=tag_slug)
-        post_list = post_list.filter(tags__in=[tag])
+    def get_queryset(self):
+        queryset = Post.published.all()
+        tag_slug = self.kwargs.get("tag_slug")
 
-    paginator = Paginator(post_list, 4)
-    page_number = request.GET.get("page", 1)
+        if tag_slug:
+            # Accept the tag slug or its raw name (the sidebar links by name).
+            tag = get_object_or_404(Tag, Q(slug=tag_slug) | Q(name=tag_slug))
+            queryset = queryset.filter(tags__in=[tag])
+            self.tag = tag
+        else:
+            self.tag = None
 
-    try:
-        posts = paginator.page(page_number)
-    except PageNotAnInteger:
-        posts = paginator.page(1)
-    except EmptyPage:
-        posts = paginator.page(paginator.num_pages)
+        return queryset
 
-    return render(request, "posts.html", {"posts": posts, "tags": tag_list, "tag": tag})
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["tags"] = Tag.objects.all()
+        context["tag"] = self.tag
 
-
-def post_detail(request, year, month, day, post_slug):
-    post = get_object_or_404(
-        Post,
-        status=Post.Status.PUBLISHED,
-        publish__year=year,
-        publish__month=month,
-        publish__day=day,
-        slug=post_slug,
-    )
-
-    comments = Comment.objects.filter(active=True, post=post.id)
-    form = CommentForm()
-
-    post_tags_ids = post.tags.values_list("id", flat=True)
-    similar_posts = Post.published.filter(tags__in=post_tags_ids).exclude(id=post.id)
-    similar_posts = similar_posts.annotate(same_tags=Count("tags")).order_by(
-        "-same_tags", "publish"
-    )[:4]
-
-    return render(
-        request,
-        "postDetail.html",
-        {
-            "post": post,
-            "comments": comments,
-            "form": form,
-            "similar_posts": similar_posts,
-        },
-    )
+        return context
 
 
-@require_POST
-def post_comment(request, post_id):
-    post = get_object_or_404(Post, id=post_id, status=Post.Status.PUBLISHED)
-    comment = None
+class PostByTagView(PostListView):
+    """Archive of the published posts carrying the tag from the URL."""
 
-    form = CommentForm(data=request.POST)
-    if form.is_valid():
+    pass
+
+
+class PostDetailView(DetailView):
+    model = Post
+    template_name = "blog/detail.html"
+    context_object_name = "post"
+
+    def get_object(self):
+
+        return get_object_or_404(
+            Post,
+            status=Post.Status.PUBLISHED,
+            publish__year=self.kwargs["year"],
+            publish__month=self.kwargs["month"],
+            publish__day=self.kwargs["day"],
+            slug=self.kwargs["post_slug"],
+        )
+
+    def get_context_data(self, **kwargs) -> dict[str, Any]:
+        context = super().get_context_data(**kwargs)
+        post = self.object
+
+        comments = Comment.objects.filter(active=True, post=post)
+
+        # post_tag_ids = post.tags.values_list("id", flat=True)
+
+        similar_posts = (
+            Post.published.filter(tags__in=post.tags.all())
+            .exclude(id=post.id)
+            .annotate(same_tags=Count("tags"))
+            .order_by("-same_tags", "publish")[:4]
+        )
+
+        context.update(
+            {
+                "comments": comments,
+                "form": CommentForm(),
+                "similar_posts": similar_posts,
+            }
+        )
+
+        return context
+
+
+class CommentCreateView(CreateView):
+    model = Comment
+    form_class = CommentForm
+    template_name = "blog/comment.html"
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["post"] = get_object_or_404(
+            Post, id=self.kwargs["post_id"], status=Post.Status.PUBLISHED
+        )
+        return context
+
+    def form_valid(self, form):
+        post = get_object_or_404(
+            Post, id=self.kwargs["post_id"], status=Post.Status.PUBLISHED
+        )
         comment = form.save(commit=False)
         comment.post = post
         comment.save()
+        return render(self.request, self.template_name, {"post": post, "comment": comment})
 
-    return render(request, "comment.html", {"post": post, "comment": comment})
+
+class PostSearchView(ListView):
+    template_name = "blog/list.html"
+    context_object_name = "posts"
+    paginate_by = 6
+
+    def get_queryset(self):
+        self.query = self.request.GET.get("query", "").strip()
+        queryset = Post.published.none()
+
+        if self.query:
+            queryset = (
+                Post.published.filter(
+                    Q(title__icontains=self.query) | Q(body__icontains=self.query)
+                )
+                .distinct()
+            )
+
+        return queryset
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["tags"] = Tag.objects.all()
+        context["query"] = self.query
+
+        return context

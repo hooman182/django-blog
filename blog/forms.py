@@ -27,7 +27,7 @@ class CommentForm(forms.ModelForm):
             'body': 'متن'
         }
         widgets = {
-            'name': forms.TextInput(attrs={'class': 'form-control'}),
-            'email': forms.EmailInput(attrs={'class': 'form-control'}),
-            'body': forms.Textarea(attrs={'class': 'form-control'}),
+            'name': forms.TextInput(attrs={'class': 'input-field'}),
+            'email': forms.EmailInput(attrs={'class': 'input-field'}),
+            'body': forms.Textarea(attrs={'class': 'input-field', 'rows': 4}),
         }

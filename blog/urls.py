@@ -5,10 +5,11 @@ from .feeds import LatestPostsFeed
 app_name = 'blog'
 
 urlpatterns = [
-    path('', views.post_list, name='post_list'),
-    path('tag/<str:tag_slug>/', views.post_list, name='post_list_by_tag'),
+    path('', views.PostListView.as_view(), name='post_list'),
+    path('tag/<str:tag_slug>/', views.PostByTagView.as_view(), name='post_list_by_tag'),
+    path('search/', views.PostSearchView.as_view(), name='post_search'),
     path('<int:year>/<int:month>/<int:day>/<str:post_slug>',
-         views.post_detail, name='post_detail'),
-    path('<int:post_id>/comment/', views.post_comment, name='post_comment'),
+         views.PostDetailView.as_view(), name='post_detail'),
+    path('<int:post_id>/comment/', views.CommentCreateView.as_view(), name='post_comment'),
     path('feed/', LatestPostsFeed(), name='post_feed')
 ]
