@@ -1,41 +1,52 @@
-<section
-    class="flex flex-col md:flex-row items-center justify-center md:items-start gap-8 max-md:px-4 w-full max-w-4xl mx-auto mt-28"
->
-    <p
-        class="text-xl text-center md:text-left md:text-lg font-medium pt-3 w-full md:max-w-42"
-    >
-        Projects
-    </p>
-    <div class="flex flex-wrap justify-center items-center gap-4 mr-auto">
-        <div
-            class="hover:-translate-y-0.5 transition duration-300 max-w-75 border border-gray-200 rounded-xl"
-        >
-            <img
-                class="rounded-t-xl h-42 object-fit"
-                alt="Marketplace"
-                width="300"
-                height="170"
-                src="/media/assets/project-1.png"
-            />
-            <div class="p-4">
-                <h3 class="text-base font-medium">Marketplace</h3>
-                <p class="text-gray-500 mt-1">E-commerce web app</p>
-            </div>
+<section id="projects" class="portfolio-section projects-section">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow"><span class="eyebrow-rule"></span> Selected work</p>
+            <h2>Small details.<br><em>Big picture.</em></h2>
         </div>
-        <div
-            class="hover:-translate-y-0.5 transition duration-300 max-w-75 border border-gray-200 rounded-xl"
-        >
-            <img
-                class="rounded-t-xl h-42 object-fit"
-                alt="Navigator"
-                width="300"
-                height="170"
-                src="/media/assets/project-2.png"
-            />
-            <div class="p-4">
-                <h3 class="text-base font-medium">Navigator</h3>
-                <p class="text-gray-500 mt-1">Navigation app design</p>
+        <p class="section-heading__note" dir="ltr">A few snapshots of the kinds of digital experiences I love to make.</p>
+    </div>
+    <div class="project-grid" dir="ltr">
+        {% for project in projects|slice:":4" %}
+        <article class="project-card">
+            {% if project.url or project.github_url %}
+            <a class="project-card__image{% cycle '' ' project-card__image--lavender' %}" href="{% if project.url %}{{ project.url }}{% else %}{{ project.github_url }}{% endif %}" target="_blank" rel="noopener" aria-label="مشاهده پروژه {{ project.title }}">
+            {% else %}
+            <div class="project-card__image{% cycle '' ' project-card__image--lavender' %}">
+            {% endif %}
+                {% if project.image %}
+                <img src="{{ project.image.url }}" alt="{{ project.title }}" width="600" height="400" loading="lazy">
+                {% else %}
+                <div class="project-card__image-placeholder" aria-hidden="true">✳</div>
+                {% endif %}
+                <span class="project-card__arrow" aria-hidden="true">↗</span>
+            {% if project.url or project.github_url %}</a>{% else %}</div>{% endif %}
+            <div class="project-card__meta">
+                <div><p class="eyebrow">{{ forloop.counter|stringformat:"02d" }} / پروژه</p><h3>{{ project.title }}</h3></div>
+                <p>{{ project.description|truncatechars:48 }}</p>
             </div>
-        </div>
+        </article>
+        {% empty %}
+        <article class="project-card">
+            <a class="project-card__image" href="mailto:hello@hoomanmf.ir" aria-label="Ask about the Marketplace project">
+                <img src="/media/assets/project-1.png" alt="Marketplace analytics dashboard displayed on a laptop" width="600" height="400" loading="lazy">
+                <span class="project-card__arrow" aria-hidden="true">↗</span>
+            </a>
+            <div class="project-card__meta">
+                <div><p class="eyebrow">01 / Web application</p><h3>Marketplace</h3></div>
+                <p>E-commerce experience</p>
+            </div>
+        </article>
+        <article class="project-card">
+            <a class="project-card__image project-card__image--lavender" href="mailto:hello@hoomanmf.ir" aria-label="Ask about the Navigator project">
+                <img src="/media/assets/project-2.png" alt="A mobile app being used on a smartphone" width="600" height="400" loading="lazy">
+                <span class="project-card__arrow" aria-hidden="true">↗</span>
+            </a>
+            <div class="project-card__meta">
+                <div><p class="eyebrow">02 / Mobile experience</p><h3>Navigator</h3></div>
+                <p>Product interface</p>
+            </div>
+        </article>
+        {% endfor %}
     </div>
 </section>

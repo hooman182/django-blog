@@ -2,55 +2,80 @@
 {% load static %}
 
 <!DOCTYPE html>
-<html lang="fa" dir="rtl" data-theme="dark">
+<html lang="fa" dir="rtl" data-theme="light">
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>{% block title %}{% endblock title %}</title>
+        <meta name="description" content="{% block description %}هومن محمدی؛ توسعه‌دهنده نرم‌افزار و سازنده تجربه‌های دیجیتال کاربردی.{% endblock description %}" />
+        <title>{% block title %}هومن محمدی | توسعه‌دهنده نرم‌افزار{% endblock title %}</title>
+        <script>
+            (function () {
+                const savedTheme = localStorage.getItem("theme");
+                const theme = savedTheme || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+                document.documentElement.setAttribute("data-theme", theme);
+                document.documentElement.style.colorScheme = theme;
+            }());
+        </script>
 
         {% compress css %}
         <link type="text/css" rel="stylesheet" href="{% static 'src/output.css' %}" />
         {% endcompress %}
-
-        <!-- Alpine js -->
-        <script
-            src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"
-            defer
-        ></script>
+        {% block extra_head %}{% endblock extra_head %}
     </head>
-    <body>
-        <!-- Navbar component -->
-
-        <!-- Page's contents  -->
-        <div>{% block app %}{% endblock app %}</div>
-
-        <!-- Footer component -->
-        {% include "./components/footer2.html" %}
-        
+    <body class="site-body">
+        {% include "components/navbar.html" %}
+        <main class="site-main">{% block app %}{% endblock app %}</main>
+        {% include "components/footer2.html" %}
         <script>
-            // Mobile menu toggle
-            const mobileMenuButton =
-                document.getElementById("mobile-menu-button");
-            const mobileMenu = document.getElementById("mobile-menu");
-            const menuIcon = document.getElementById("menu-icon");
-            const closeIcon = document.getElementById("close-icon");
+            const themeButtons = document.querySelectorAll("[data-theme-toggle]");
+            const updateThemeButton = function () {
+                const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+                themeButtons.forEach((button) => {
+                    button.setAttribute("aria-label", isDark ? "فعال کردن حالت روشن" : "فعال کردن حالت تیره");
+                    button.setAttribute("aria-pressed", String(isDark));
+                });
+            };
 
-            mobileMenuButton.addEventListener("click", function () {
-                mobileMenu.classList.toggle("hidden");
-                menuIcon.classList.toggle("hidden");
-                closeIcon.classList.toggle("hidden");
-            });
-
-            // Close mobile menu when clicking on a link
-            const mobileLinks = mobileMenu.querySelectorAll("a");
-            mobileLinks.forEach((link) => {
-                link.addEventListener("click", function () {
-                    mobileMenu.classList.add("hidden");
-                    menuIcon.classList.remove("hidden");
-                    closeIcon.classList.add("hidden");
+            themeButtons.forEach((button) => {
+                button.addEventListener("click", function () {
+                    const currentTheme = document.documentElement.getAttribute("data-theme");
+                    const nextTheme = currentTheme === "dark" ? "light" : "dark";
+                    document.documentElement.setAttribute("data-theme", nextTheme);
+                    document.documentElement.style.colorScheme = nextTheme;
+                    localStorage.setItem("theme", nextTheme);
+                    updateThemeButton();
                 });
             });
-        </script>
+            updateThemeButton();
 
+            const mobileMenuButton = document.getElementById("mobile-menu-button");
+            const mobileMenu = document.getElementById("mobile-menu");
+
+            if (mobileMenuButton && mobileMenu) {
+                const menuIcon = document.getElementById("menu-icon");
+                const closeIcon = document.getElementById("close-icon");
+
+                mobileMenuButton.addEventListener("click", function () {
+                    const isExpanded = mobileMenuButton.getAttribute("aria-expanded") === "true";
+                    mobileMenuButton.setAttribute("aria-expanded", String(!isExpanded));
+                    mobileMenu.hidden = isExpanded;
+                    if (menuIcon && closeIcon) {
+                        menuIcon.hidden = !isExpanded;
+                        closeIcon.hidden = isExpanded;
+                    }
+                });
+
+                mobileMenu.querySelectorAll("a").forEach((link) => {
+                    link.addEventListener("click", function () {
+                        mobileMenu.hidden = true;
+                        mobileMenuButton.setAttribute("aria-expanded", "false");
+                        if (menuIcon && closeIcon) {
+                            menuIcon.hidden = false;
+                            closeIcon.hidden = true;
+                        }
+                    });
+                });
+            }
+        </script>
     </body>
 </html>

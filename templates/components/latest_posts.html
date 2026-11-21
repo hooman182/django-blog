@@ -1,5 +1,11 @@
-<ul>
+<ul class="blog-latest-list">
     {% for post in latest_posts %}
-        <li><a href="{{post.get_absolute_url}}">{{post.title}}</a></li>
+    <li>
+        <a href="{{ post.get_absolute_url }}">
+            {{ post.title }}
+        </a>
+    </li>
+    {% empty %}
+    <li class="blog-empty-note">نوشته‌ای منتشر نشده است.</li>
     {% endfor %}
 </ul>

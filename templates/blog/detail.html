@@ -1,55 +1,92 @@
 {% extends "base.html" %}
 {% load blog_tags %}
-{% block title %}هومن | {{post.title}}{% endblock title %}
+{% block title %}هومن | {{ post.title }}{% endblock title %}
+{% block description %}{{ post.body|striptags|truncatewords:24 }}{% endblock description %}
 
 {% block app %}
-
-<h1>{{post.title}}</h1>
-<p>{{post.publish}}</p>
-<p>{{post.body | markdown}}</p>
-
-
-<div class="row">
-    <h3>نوشته های مشابه دیگر</h3>
-    <ul>
-    {% for post in similar_posts %}
-    
-        <li><a href="{{post.get_absolute_url}}">{{post.title}}</a></li>
-        {% empty %}
-        <p>نوشته مشابه ای یافت نشد !</p>
-    {% endfor %}
-    </ul>
-</div>
-
-
-{% with comments.count as total_comments %}
-<h4>{{total_comments}} دیدگاه ثبت شده است </h4>
-{% endwith %}
-
-<div>
-    {% for comment in comments %}
-        <div class="border border-secondary my-2 rounded">
-            <div class="d-flex justify-content-between bg-secondary text-white px-2 pt-2">
-                <p>{{comment.name}}</p>
-                <p>{{comment.created}}</p>
-            </div>
-            <div class="px-4">
-                <p>{{comment.body | linebreaks}}</p>
-            </div>
+<article class="blog-reading">
+    <header class="blog-reading__header">
+        <a class="blog-back-link" href="{% url 'blog:post_list' %}"><span aria-hidden="true">→</span> بازگشت به نوشته‌ها</a>
+        <div class="blog-tags blog-reading__tags">
+            {% for tag in post.tags.all %}
+            <a href="{% url 'blog:post_list_by_tag' tag.name %}">{{ tag.name }}</a>
+            {% endfor %}
         </div>
-        {% empty %}
-        <p>شما اولین نفر برای ثبت دیدگاه این نوشته باشید!</p>
-        {% endfor %}
-</div>
+        <h1>{{ post.title }}</h1>
+        <div class="blog-reading__meta">
+            <span class="blog-author">
+                <span>{{ post.author.first_name|default:post.author.username|slice:":1" }}</span>
+                {{ post.author.get_full_name|default:post.author.username }}
+            </span>
+            <time datetime="{{ post.publish|date:'Y-m-d' }}">{{ post.publish|date:"Y/m/d" }}</time>
+            <span>{{ post.read_time }} دقیقه مطالعه</span>
+        </div>
+    </header>
 
-<div class="bg-white py-2 px-4 mb-4">
+    {% if post.image %}
+    <img src="/media/{{ post.image }}" alt="{{ post.title }}" class="blog-reading__cover">
+    {% endif %}
 
-    <form action="{% url "blog:post_comment" post.id %}" method="post" >
-        {{form.as_p}}
-        {% csrf_token %}
-        <button type="submit" class="btn btn-primary">ثبت نظر</button>
-    </form>
+    <div class="blog-reading__layout">
+        <article class="prose-blog blog-reading__content">
+            {{ post.body|safe }}
+        </article>
+        <aside class="blog-reading__aside">
+            <p class="eyebrow">نوشته از</p>
+            <p class="blog-reading__author-name">{{ post.author.get_full_name|default:post.author.username }}</p>
+            <a href="{% url 'blog:post_list' %}">همه نوشته‌ها <span aria-hidden="true">←</span></a>
+        </aside>
+    </div>
 
-</div>
+    {% if similar_posts %}
+    <section class="blog-related">
+        <div class="section-heading">
+            <div><p class="eyebrow"><span class="eyebrow-rule"></span> برای ادامه</p><h2>نوشته‌های <em>مرتبط</em></h2></div>
+        </div>
+        <div class="blog-related__grid">
+            {% for post in similar_posts %}
+            <a href="{{ post.get_absolute_url }}">
+                <h3>{{ post.title }}</h3>
+                <time datetime="{{ post.publish|date:'Y-m-d' }}">{{ post.publish|date:"Y/m/d" }}</time>
+            </a>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
 
+    <section class="blog-comments">
+        <header class="blog-comments__heading">
+            <p class="eyebrow"><span class="eyebrow-rule"></span> گفت‌وگو</p>
+            <h2>دیدگاه‌ها <span>{{ comments.count }}</span></h2>
+        </header>
+        <div class="blog-comment-list">
+            {% for comment in comments %}
+            <article class="blog-comment">
+                <header>
+                    <span class="blog-author__initial">{{ comment.name|slice:":1" }}</span>
+                    <strong>{{ comment.name }}</strong>
+                    <time datetime="{{ comment.created|date:'Y-m-d' }}">{{ comment.created|date:"Y/m/d" }}</time>
+                </header>
+                <p>{{ comment.body|striptags }}</p>
+            </article>
+            {% empty %}
+            <p class="blog-empty-note">هنوز دیدگاهی ثبت نشده. شما اولین نفر باشید.</p>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="blog-comment-form">
+        <p class="eyebrow"><span class="eyebrow-rule"></span> نظر شما</p>
+        <h2>گفت‌وگو را ادامه دهید</h2>
+        <form action="{% url 'blog:post_comment' post.id %}" method="post">
+            {% csrf_token %}
+            <div class="blog-comment-form__fields">
+                <label>نام{{ form.name }}</label>
+                <label>ایمیل{{ form.email }}</label>
+            </div>
+            <label>دیدگاه{{ form.body }}</label>
+            <button type="submit" class="button button--primary">ثبت دیدگاه <span aria-hidden="true">↗</span></button>
+        </form>
+    </section>
+</article>
 {% endblock app %}

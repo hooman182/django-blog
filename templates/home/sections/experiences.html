@@ -1,85 +1,37 @@
-<section
-    class="flex flex-col md:flex-row items-center justify-center md:items-start gap-8 max-md:px-4 w-full max-w-4xl mx-auto mt-28"
->
-    <p
-        class="text-xl text-center md:text-left md:text-lg font-medium pt-3 w-full md:max-w-42"
-    >
-        Experience
-    </p>
-    <div class="space-y-6">
-        <div class="w-full border border-gray-200 p-6 rounded-xl">
-            <div
-                class="flex flex-col md:flex-row items-start gap-3 md:items-center justify-between w-full text-gray-500"
-            >
-                <div
-                    class="flex flex-col md:flex-row items-start md:items-center gap-3"
-                >
-                    <div
-                        class="bg-gray-50 border border-gray-200 rounded-lg p-3"
-                    >
-                        <img
-                            alt="Sr. Software engineer"
-                            width="25"
-                            height="25"
-                            src="/media/assets/google.svg"
-                        />
-                    </div>
-                    <div>
-                        <h3 class="text-base font-medium text-gray-800">
-                            Sr. Software engineer
-                        </h3>
-                        <div>Google</div>
-                    </div>
-                </div>
-                <div>Jan 2024 - Present</div>
-            </div>
-            <ul class="list-disc px-5 mt-6 text-gray-500 space-y-2">
-                <li>
-                    Lead end-to-end development of large-scale, high-performance
-                    systems used by millions of users.
-                </li>
-                <li>
-                    Mentor junior engineers, conduct code reviews, and uphold
-                    engineering best practices.
-                </li>
-            </ul>
+<section id="experience" class="portfolio-section process-section">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow"><span class="eyebrow-rule"></span> How I work</p>
+            <h2>Good work comes<br><em>from good questions.</em></h2>
         </div>
-        <div class="w-full border border-gray-200 p-6 rounded-xl">
-            <div
-                class="flex flex-col md:flex-row items-start gap-3 md:items-center justify-between w-full text-gray-500"
-            >
-                <div
-                    class="flex flex-col md:flex-row items-start md:items-center gap-3"
-                >
-                    <div
-                        class="bg-gray-50 border border-gray-200 rounded-lg p-3"
-                    >
-                        <img
-                            alt="Full Stack developer"
-                            width="25"
-                            height="25"
-                            src="/media/assets/microsoft.svg"
-                        />
-                    </div>
-                    <div>
-                        <h3 class="text-base font-medium text-gray-800">
-                            Full Stack developer
-                        </h3>
-                        <div>Microsoft</div>
-                    </div>
-                </div>
-                <div>May 2021 - Dec 2024</div>
-            </div>
-            <ul class="list-disc px-5 mt-6 text-gray-500 space-y-2">
-                <li>
-                    Full-stack development of large-scale, high-performance
-                    systems used by millions of users.
-                </li>
-                <li>
-                    Mentor junior engineers, conduct code reviews, and uphold
-                    engineering best practices.
-                </li>
-            </ul>
-        </div>
+        <p class="section-heading__note" dir="ltr">A grounded, collaborative process from first sketch to final handoff.</p>
+    </div>
+    <div class="process-grid" dir="ltr">
+        {% for experience in experiences|slice:":3" %}
+        <article class="process-card">
+            <span>{{ forloop.counter|stringformat:"02d" }}</span>
+            <h3>{{ experience.title }}</h3>
+            <p>
+                {{ experience.company }}
+                {% if experience.description %}<br>{{ experience.description|truncatechars:110 }}{% endif %}
+            </p>
+        </article>
+        {% empty %}
+        <article class="process-card">
+            <span>01</span>
+            <h3>Understand</h3>
+            <p>Start with the people, the problem, and what success should feel like.</p>
+        </article>
+        <article class="process-card">
+            <span>02</span>
+            <h3>Shape</h3>
+            <p>Find the clearest path through the complexity and give it a thoughtful form.</p>
+        </article>
+        <article class="process-card">
+            <span>03</span>
+            <h3>Build</h3>
+            <p>Make it real with careful engineering, useful feedback, and attention to detail.</p>
+        </article>
+        {% endfor %}
     </div>
 </section>

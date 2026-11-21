@@ -1,10 +1,24 @@
 {% extends "base.html" %}
-{% block title %}{% endblock title %}
+{% block title %}دیدگاه ثبت شد{% endblock title %}
 
 {% block app %}
-    <h2>نظر شما ثبت شد</h2>
-    <p>{{comment.name}}</p>
-    <p>{{comment.email}}</p>
-    <p>{{comment.body}}</p>
-    <button class="btn btn-primary" onclick="history.back()">بازگشت</button>
+<main class="comment-confirmation">
+    <div class="comment-confirmation__card">
+        <div class="comment-confirmation__icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+            </svg>
+        </div>
+        <h1>دیدگاه شما ثبت شد</h1>
+        <p>پس از تأیید، دیدگاه شما منتشر خواهد شد.</p>
+
+        <div class="comment-confirmation__quote">
+            <strong>{{ comment.name }}</strong>
+            <span>{{ comment.email }}</span>
+            <p>{{ comment.body|striptags }}</p>
+        </div>
+
+        <a class="button button--outline" href="{{ post.get_absolute_url }}">بازگشت به نوشته <span aria-hidden="true">↗</span></a>
+    </div>
+</main>
 {% endblock app %}

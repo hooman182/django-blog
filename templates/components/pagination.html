@@ -1,23 +1,27 @@
-<nav aria-label="...">
-    <ul class="pagination">
-        {% if page.has_previous %}
-        <li class="page-item">
-            <a class="page-link" href="?page={{page.previous_page_number}}">
-                قبل
-            </a>
-        </li>
-        {% endif %}
-        
-        <li class="page-item" aria-current="page">
-            صفحه {{page.number}} از {{page.paginator.num_pages}}
-        </li>
-        
-        {% if page.has_next %}
-        <li class="page-item">
-            <a class="page-link" href="?page={{page.next_page_number}}">
-                بعد
-            </a>
-        </li>
-        {% endif %}
-    </ul>
+{% if page.paginator.num_pages > 1 %}
+<nav class="blog-pagination" aria-label="صفحه‌بندی">
+    {% if page.has_previous %}
+    <a href="?page={{ page.previous_page_number }}{% if query %}&query={{ query|urlencode }}{% endif %}"
+       class="blog-pagination__link">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+        </svg>
+        قبلی
+    </a>
+    {% endif %}
+
+    <span class="blog-pagination__current">
+        صفحه {{ page.number }} از {{ page.paginator.num_pages }}
+    </span>
+
+    {% if page.has_next %}
+    <a href="?page={{ page.next_page_number }}{% if query %}&query={{ query|urlencode }}{% endif %}"
+       class="blog-pagination__link">
+        بعدی
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+        </svg>
+    </a>
+    {% endif %}
 </nav>
+{% endif %}

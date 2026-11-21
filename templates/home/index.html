@@ -1,31 +1,21 @@
 {% extends "base.html" %}
 
-{% block title %}لوکال دولوپر{% endblock title %}
+{% block title %}هومن محمدی | توسعه‌دهنده نرم‌افزار{% endblock title %}
+{% block description %}نمونه‌کارها، نوشته‌ها و مسیر کاری هومن محمدی؛ توسعه‌دهنده نرم‌افزار.{% endblock description %}
 {% block app %}
-
-<!-- Header  -->
-{% include "./sections/hero.html" %}
-
-<!-- About  -->
-{% include "./sections/about.html" %}
-
-<!-- Projects  -->
-{% include "./sections/projects.html" %}
-
-<!-- Experiences  -->
-{% include "./sections/experiences.html" %}
-
-<!-- Skills  -->
-{% include "./sections/skills.html" %}
-
-<!-- Skills  -->
-{% include "./sections/educations.html" %}
-
-<!-- Contact  -->
-{% include "./sections/contact.html" %}
-
-
-<!-- Latest Articles -->
-{% comment %} {% include "./latest_articles.html" %} {% endcomment %}
-
+<div class="portfolio-page">
+    {% include "./sections/hero.html" %}
+    {% include "./sections/about.html" %}
+    <div class="portfolio-ribbon" aria-label="Technologies and tools">
+        <div class="portfolio-ribbon__track" dir="ltr">
+            <span>PYTHON</span><b>✳</b><span>DJANGO</span><b>✳</b><span>JAVASCRIPT</span><b>✳</b><span>PRODUCT THINKING</span><b>✳</b><span>POSTGRESQL</span><b>✳</b><span>THOUGHTFUL DESIGN</span><b>✳</b>
+            <span aria-hidden="true">PYTHON</span><b aria-hidden="true">✳</b><span aria-hidden="true">DJANGO</span><b aria-hidden="true">✳</b><span aria-hidden="true">JAVASCRIPT</span><b aria-hidden="true">✳</b><span aria-hidden="true">PRODUCT THINKING</span><b aria-hidden="true">✳</b><span aria-hidden="true">POSTGRESQL</span><b aria-hidden="true">✳</b><span aria-hidden="true">THOUGHTFUL DESIGN</span><b aria-hidden="true">✳</b>
+        </div>
+    </div>
+    {% include "./sections/projects.html" %}
+    {% include "./sections/experiences.html" %}
+    {% include "./sections/skills.html" %}
+    {% include "./sections/educations.html" %}
+    {% include "./sections/contact.html" %}
+</div>
 {% endblock app %}

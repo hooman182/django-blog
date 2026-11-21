@@ -1,9 +1,9 @@
 {% extends "base.html" %}
 
-{% block title %}هومن{% endblock title %}
+{% block title %}درباره هومن{% endblock title %}
 {% block app %}
-
-
-    <h1>About</h1>
-
+<div class="portfolio-page page-subsection">
+    {% include "home/sections/about.html" %}
+    {% include "home/sections/contact.html" %}
+</div>
 {% endblock app %}

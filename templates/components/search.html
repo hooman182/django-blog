@@ -1,8 +1,12 @@
-<div class="card w-100">
-    <div class="card-body">
-        <div class="card-title">جستجو در نوشته ها</div>
-        <form action="" method="post">
-            <input class="form-control" type="text" placeholder="عبارت مورد نظر را وارد کنید">
-        </form>
-    </div>
+<div class="blog-widget">
+    <h2>جستجو در نوشته‌ها</h2>
+    <form action="{% url 'blog:post_search' %}" method="get" role="search" class="blog-search">
+        <input class="input-field" type="text" name="query" value="{{ query }}"
+               placeholder="عبارت مورد نظر را وارد کنید" aria-label="عبارت جستجو">
+        <button type="submit" aria-label="جستجو">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 10a7 7 0 11-14 0 7 7 0 0114 0z"/>
+        </svg>
+        </button>
+    </form>
 </div>

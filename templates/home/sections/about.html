@@ -1,23 +1,20 @@
-<section
-    class="flex flex-col md:flex-row items-center justify-center md:items-start gap-8 max-md:px-4 w-full max-w-4xl mx-auto mt-28"
->
-    <p
-        class="text-xl text-center md:text-left md:text-lg font-medium pt-3 w-full md:max-w-42"
-    >
-        About
-    </p>
-    <div class="text-sm/6.5">
+<section id="about" class="portfolio-section about-section">
+    <div class="section-aside">
+        <p class="eyebrow"><span class="eyebrow-rule"></span> About</p>
+        <ul class="about-values">
+            <li>Curious by default</li>
+            <li>Clarity over clutter</li>
+            <li>Built to work beautifully</li>
+        </ul>
+        <a class="button button--outline" href="mailto:hello@hoomanmf.ir">More about me <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="about-copy" dir="ltr">
+        <h2>مهندسی می‌کنم تا محصول‌ها نه‌تنها کار کنند، بلکه خوب <em>به‌نظر برسند</em> و خوب به‌کار روند.</h2>
         <p>
-            I’m Rayan Walker, a full-stack developer passionate about building
-            end-to-end digital experiences that are fast, scalable and
-            user-focused. With strong expertise in both front-end and back-end
-            technologies, I enjoy transforming ideas into fully functional web
-            applications that feel seamless and intuitive.
-        </p>
-        <p class="mt-5">
-            Whether it’s crafting responsive interfaces or developing robust
-            backend systems, I aim to deliver solutions that are both reliable
-            and impactful.
+            {% if biography %}{{ biography.about }}{% else %}
+            ایده‌ها را با طراحی دقیق و مهندسی قابل اتکا به تجربه‌های کامل تبدیل می‌کنم:
+            فهم مسئله، شکل‌دادن به رابط روشن و ساختن سیستم‌هایی که استفاده از محصول را ساده می‌کنند.
+            {% endif %}
         </p>
     </div>
 </section>

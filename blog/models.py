@@ -55,7 +55,7 @@ class Post(models.Model):
         from html import unescape
         from django.utils.html import strip_tags
 
-        string = self.body + unescape(strip_tags(self.body))
+        string = (self.body or "") + unescape(strip_tags(self.body or ""))
         total_words = len((string).split())
 
         words_per_minute = 200

@@ -1,40 +1,10 @@
-<section
-    class="flex flex-col md:flex-row items-center justify-center md:items-start gap-8 max-md:px-4 w-full max-w-4xl mx-auto mt-28"
->
-    <p
-        class="text-xl text-center md:text-left md:text-lg font-medium pt-3 w-full md:max-w-42"
-    >
-        Education
-    </p>
-    <div class="w-full border border-gray-200 p-6 rounded-xl">
-        <div
-            class="flex flex-col md:flex-row items-start gap-3 md:items-center justify-between w-full text-gray-500"
-        >
-            <div
-                class="flex flex-col md:flex-row items-start md:items-center gap-3"
-            >
-                <div class="bg-gray-50 border border-gray-200 rounded-lg p-3">
-                    <img
-                        alt="Education"
-                        width="25"
-                        height="25"
-                        class="size-5.5"
-                        src="/assets/education-image-1.png"
-                    />
-                </div>
-                <div>
-                    <h3 class="text-base font-medium text-gray-800">
-                        Bachelor in Computer Science
-                    </h3>
-                    <div>Whiting School of Engineering</div>
-                </div>
-            </div>
-            <div>Sep 2018 - May 2022</div>
+<section class="portfolio-section notes-section" dir="ltr">
+    <div class="notes-card">
+        <span class="notes-card__mark" aria-hidden="true">✳</span>
+        <div>
+            <p class="eyebrow">Always in progress</p>
+            <h2>{% if educations %}{{ educations.0.title }}<br>{{ educations.0.institution }}{% else %}Learning is part<br>of the work.{% endif %}</h2>
         </div>
-        <p class="mt-6 text-gray-500">
-            A significant part of the education involves practical experience
-            through labs and projects, which are designed to enhance
-            problem-solving skills
-        </p>
+        <p class="notes-card__copy">{% if educations.0.description %}{{ educations.0.description }}{% else %}Exploring ideas, testing assumptions, and staying open to better ways of building.{% endif %}</p>
     </div>
 </section>
